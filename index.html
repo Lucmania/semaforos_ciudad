@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Simulador de semaforos IA</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <main class="app">
+      <section class="sim-shell" aria-label="Simulador de transito">
+        <canvas id="city" width="1100" height="760"></canvas>
+        <div class="hud">
+          <div>
+            <span class="eyebrow">Cruce activo</span>
+            <strong id="activeCrossing">San Martin x Corrientes</strong>
+          </div>
+          <div>
+            <span class="eyebrow">Proximo chequeo</span>
+            <strong><span id="timer">15.0</span>s</strong>
+          </div>
+          <div>
+            <span class="eyebrow">Estado</span>
+            <strong id="phaseLabel">Calculando flujo</strong>
+          </div>
+        </div>
+      </section>
+
+      <aside class="panel" aria-label="Controles y datos">
+        <header>
+          <span class="eyebrow">Prototipo</span>
+          <h1>Semaforos con prioridad por demanda</h1>
+          <p>
+            La ciudad simula Buenos Aires, Corrientes, Entre Rios, San Martin, Avenida Hipolito Yrigoyen y la salida del
+            subnivel.
+          </p>
+        </header>
+
+        <div class="controls">
+          <button id="toggleRun" type="button">Iniciar</button>
+          <button id="spawnBurst" type="button">Agregar autos</button>
+          <button id="forceCrash" type="button">Provocar siniestro</button>
+          <button id="clearCrash" type="button">Limpiar siniestros</button>
+        </div>
+
+        <label class="range">
+          <span>Autos por minuto</span>
+          <input id="spawnRate" type="range" min="8" max="80" value="34" />
+          <output id="spawnRateOut">34</output>
+        </label>
+
+        <label class="range">
+          <span>Probabilidad de siniestro</span>
+          <input id="crashChance" type="range" min="0" max="100" value="10" />
+          <output id="crashChanceOut">10%</output>
+        </label>
+
+        <section class="metrics" aria-label="Metricas">
+          <article>
+            <span>Calle horizontal</span>
+            <strong id="countA">0</strong>
+          </article>
+          <article>
+            <span>Calle vertical</span>
+            <strong id="countB">0</strong>
+          </article>
+          <article>
+            <span>Autos activos</span>
+            <strong id="carsActive">0</strong>
+          </article>
+          <article>
+            <span>Siniestros activos</span>
+            <strong id="incidentsActive">0</strong>
+          </article>
+        </section>
+
+        <section class="legend" aria-label="Leyenda">
+          <p><span class="dot green"></span> Verde: pasan los autos de la calle con mayor cola.</p>
+          <p><span class="dot yellow"></span> Amarillo: transicion de 3 segundos o alerta por siniestro.</p>
+          <p><span class="dot red"></span> Rojo: la calle espera porque la otra tiene prioridad.</p>
+        </section>
+      </aside>
+    </main>
+
+    <script src="./simulator-map.js"></script>
+  </body>
+</html>
